@@ -10,7 +10,9 @@ import net.milkbowl.vault.economy.EconomyResponse.ResponseType;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 
-final class AppleEconomy implements Economy {
+// Public on purpose: plugins that call the Vault provider reflectively through getClass() (AppleAuction does)
+// get IllegalAccessException from a package-private class, even for its public methods.
+public final class AppleEconomy implements Economy {
     private static final String NO_BANKS = "AppleCore has no bank support";
     private final AppleCorePlugin plugin;
     private final BalanceStore store;

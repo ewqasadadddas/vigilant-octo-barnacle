@@ -1,6 +1,7 @@
 package fun.applecube.core.gui;
 
 import fun.applecube.core.AppleCorePlugin;
+import fun.applecube.core.pack.MenuStyle;
 import java.util.HashMap;
 import java.util.Map;
 import net.kyori.adventure.text.Component;
@@ -37,7 +38,7 @@ public abstract class Menu implements InventoryHolder {
     }
 
     public void open() {
-        this.inventory = Bukkit.createInventory(this, this.rows() * 9, this.title());
+        this.inventory = Bukkit.createInventory(this, this.rows() * 9, MenuStyle.of(this.plugin).title(this.title()));
         this.refresh();
         this.viewer.openInventory(this.inventory);
         this.onOpen();

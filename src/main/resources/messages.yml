@@ -146,6 +146,7 @@ warps:
 menus:
   warps:
     # С ресурспаком заголовок — картинка фона (\uEB40 сдвигает её к краю окна); цвет обязательно белый.
+    # При resource-pack.menu-style: flags (config.yml) ядро само заменяет \uEB40 на сдвиг для широких фонов.
     title-server: "<pack><white>\uEB40\uEB98</white></pack><plain>Серверные варпы</plain>"
     title-players: "<pack><white>\uEB40\uEB99</white></pack><plain>Варпы игроков</plain>"
     title-mine: "<pack><white>\uEB40\uEB99</white></pack><plain>Мои варпы</plain>"

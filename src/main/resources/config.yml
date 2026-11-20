@@ -48,6 +48,10 @@ resource-pack:
   plain-for-declined: true
   # Рамка подсказок для всех предметов меню при включённом паке ("" — без рамки).
   tooltip-style: "bordo_menu:menu"
+  # Оформление фонов меню: classic — обычные окна (фон 176 px), flags — окна с флагами по бокам
+  # (фон 240 px, сборка пака «с флагами»). Для flags ядро само сдвигает фон в заголовке меню на -40
+  # вместо -8: \uEB40 перед картинкой фона заменяется на \uEB47 … \uEB48, messages.yml править не нужно.
+  menu-style: classic
   # Шрифт для тега <menu-font>.
   menu-font: "bordo_menu:bold"
   # Отправка пака самим AppleCore. Оставьте выключенным, если пак раздаёт ItemsAdder.

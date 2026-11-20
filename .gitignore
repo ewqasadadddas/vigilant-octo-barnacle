@@ -1,0 +1,3 @@
+target/
+# The original plugin jar is supplied at build time and is not part of this repository.
+original/

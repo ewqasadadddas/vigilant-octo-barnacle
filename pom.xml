@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>fun.applecube</groupId>
+    <artifactId>applecore-patch</artifactId>
+    <version>1.1.1</version>
+    <packaging>jar</packaging>
+
+    <name>AppleCore patch</name>
+    <description>Builds the patched AppleCore classes against the original 1.1.0 jar and overlays them onto it.</description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+        <junit.version>5.11.4</junit.version>
+        <!-- The unmodified jar this patch is applied to: mvn package -Doriginal.jar=/path/to/AppleCore-1.1.0.jar -->
+        <original.jar>${project.basedir}/original/AppleCore-1.1.0.jar</original.jar>
+        <original.version>1.1.0</original.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+        <repository>
+            <id>jitpack</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7.1</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.bukkit</groupId>
+                    <artifactId>bukkit</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- Every class that is not patched is compiled against, and later copied from, the original jar. -->
+        <dependency>
+            <groupId>fun.applecube</groupId>
+            <artifactId>applecore</artifactId>
+            <version>${original.version}</version>
+            <scope>system</scope>
+            <systemPath>${original.jar}</systemPath>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+            <!-- The only artifact is the overlaid plugin jar below, not a jar of the patch classes alone. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>overlay-original-jar</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>run</goal>
+                        </goals>
+                        <configuration>
+                            <target>
+                                <property name="overlay.dir" value="${project.build.directory}/overlay"/>
+                                <delete dir="${overlay.dir}"/>
+                                <unzip src="${original.jar}" dest="${overlay.dir}">
+                                    <patternset>
+                                        <include name="plugin.yml"/>
+                                    </patternset>
+                                </unzip>
+                                <replace file="${overlay.dir}/plugin.yml"
+                                         token="version: '${original.version}'"
+                                         value="version: '${project.version}'"
+                                         encoding="UTF-8"
+                                         failOnNoReplacements="true"/>
+                                <!-- First entry wins: manifest, patched classes and resources, then the rest of the original. -->
+                                <zip destfile="${project.build.directory}/AppleCore-${project.version}.jar" duplicate="preserve">
+                                    <zipfileset src="${original.jar}" includes="META-INF/MANIFEST.MF"/>
+                                    <fileset dir="${project.build.outputDirectory}"/>
+                                    <fileset dir="${overlay.dir}"/>
+                                    <zipfileset src="${original.jar}"/>
+                                </zip>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
