@@ -1,0 +1,17 @@
+name: LunarixStash
+version: '1.0'
+main: one.lunarix.stash.LunarixStash
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Тайники на спавне, отмычки и серебро, как на FunTime
+depend: [LunarixCore, DecentHolograms]
+softdepend: [BMenu, Multiverse-Core]
+commands:
+  stash:
+    description: Тайники
+    usage: |
+      /stash givekey <игрок> <trial|ominous> [кол-во] - выдать ключ
+      /stash givesilver|takesilver <игрок> <кол-во> - серебро
+      /stash edit <тайник> - изменить содержимое
+      /stash reload

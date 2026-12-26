@@ -1,0 +1,64 @@
+# Ожидание перед телепортом. Можно двигаться, но урон от игрока отменяет телепорт.
+countdown:
+  title: '<#FF6600>[⌛]<#FFFFE6> Телепортация через: <#FFFF00>{delay} {word}<#FFFFE6>.'
+  colour: RED
+  sound: ENTITY_ENDERMAN_TELEPORT PLAYERS 0.7 1
+  # Секунды по группам LuckPerms, 0 — без ожидания
+  ranks: { default: 7, baron: 7, strazh: 6, hero: 6, aspid: 6, squid: 5, glava: 4, elite: 4, titan: 3, princ: 3, knyaz: 2, gercog: 0, media: 0, stajer: 0, curator: 0, admin: 0, tehadm: 0, vlad: 3 }
+  commands:
+    always: [spawn, espawn, back, eback, return, ereturn]
+    warp: [warp, ewarp]
+    home: [home, ehome, homes, ehomes]
+
+rtp:
+  menu: bmenu open rtp {player}
+  cooldown-seconds: 10
+  confirm-seconds: 60
+  attempts: 24
+  # Регулярное выражение: на таких блоках не приземляем
+  bad-floor: '.*LEAVES|.*ICE|MAGMA_BLOCK|CACTUS|.*CAMPFIRE|SWEET_BERRY_BUSH|POWDER_SNOW|WATER|LAVA|BEDROCK'
+
+  # Яма «прыгай вниз» на спавне
+  pit: { world: spawn, below-y: 10, kind: small, ready-points: 4 }
+
+  landing:
+    drop-height: 10
+    fall-protection-seconds: 15
+    effects: [SLOW_FALLING;5;2, BLINDNESS;2;1]
+    title: '<gradient:#FF7900:#EDB747>Успешно!</gradient>'
+    subtitle: '<white>Вы телепортированы на <#ED760E>{x} {y} {z}'
+    sound: ENTITY_PLAYER_LEVELUP PLAYERS 0.7 1
+
+  # mode: area — кольцо from..to вокруг x z; structure — у ближайшей структуры; event — у ивента, который сейчас идёт; near_player, near_base
+  kinds:
+    small: { mode: area, world: world, from: 100, to: 1000, min-y: 60, price: 0 }
+    big: { mode: area, world: world, from: 1000, to: 2400, min-y: 60, price: 250000 }
+    nether: { mode: area, world: world_nether, from: 100, to: 1000, min-y: 30, max-y: 120, roof: true, price: 250000 }
+    event: { mode: event, world: world, from: 60, to: 140, min-y: 40, price: 250000 }
+    warden_city: { mode: structure, world: world, structure: 'minecraft:ancient_city', to: 45, min-y: -56, max-y: -20, roof: true, floor: '.*DEEPSLATE.*|SCULK|.*WOOL|.*BASALT', price: 250000 }
+    copper_dungeon: { mode: structure, world: world, structure: 'minecraft:trial_chambers', to: 40, min-y: -50, max-y: 10, roof: true, floor: '.*TUFF.*|.*COPPER.*', price: 250000 }
+    near_player: { mode: near_player, world: world, from: 80, to: 120, min-online: 3, min-y: 60, price: 100000, cooldown-seconds: 300, rank: Аспид, permissions: [group.aspid, group.squid, group.glava, group.elite, group.titan, group.princ, group.knyaz, group.gercog] }
+    near_base: { mode: near_base, world: world, from: 80, to: 120, min-y: 60, price: 500000, cooldown-seconds: 21600, rank: Принц, permissions: [group.princ, group.knyaz, group.gercog] }
+
+messages:
+  delay-start: '<#FF6600>[⌛] Телепортация!<#FFFFE6> Перемещение через <#FFFF00>{delay} сек.<br><#FF0000>[⚔] Внимание!<#FFFFE6> Не получайте <#FFFF00>урон<#FFFFE6> от игроков!<br>         <click:run_command:''/delay-stop''><#FF0000>[Отменить телепорт]</click>'
+  delay-stop: '<#FF0000>[✘] Ошибка!<#FFFFE6> Телепортация <#FF0000>отменена<#FFFFE6>!'
+  delay-damage-stop: '<#FF0000>[✘] Ошибка!<#FFFFE6> Телепортация <#FF0000>отменена<#FFFFE6>: вы получили урон!'
+  not-teleporting: '<#FF0000>[✘] Ошибка!<#FFFFE6> У вас нет <#FFFF00>активных телепортаций<#FFFFE6>!'
+  searching: '<#FF6600>[⌛]<#FFFFE6> Ищем безопасное место...'
+  cooldown: '<#FF0000>[✘] <#FFFFE6>Команда будет доступна через <#FFFF00>{time} сек'
+  kindCooldown: '<#FF0000>[✘] <#FFFFE6>Эта телепортация будет доступна через <#FFFF00>{time}'
+  noMoney: '<#FF0000>[✘] Ошибка! <#FFFFE6>Для покупки недостаточно средств!'
+  economyMissing: '<#FF0000>[✘] Ошибка! <#FFFFE6>Экономика недоступна, обратитесь к администрации.'
+  notFound: '<#FF0000>[✘] Ошибка! <#FFFFE6>Не удалось найти безопасную точку для телепортации!'
+  confirm: '<dark_green>[✔] <#FFFFE6>Цена: <#FFFF00>{price} Монет<#FFFFE6>. Введите команду ещё раз для подтверждения.'
+  eventInactive: '<#FF0000>[✘] <#FFFFE6>Ивент сейчас не проводится.'
+  busy: '<#FF0000>[✘] <#FFFFE6>Телепортация уже выполняется, подождите.'
+  failed: '<#FF0000>[✘] Ошибка! <#FFFFE6>Телепортация не удалась, попробуйте ещё раз.'
+  unknownKind: '<#FF0000>[✘] Ошибка! <#FFFFE6>Неизвестный тип телепортации: <#FFFF00>{kind}'
+  usage: '<#FF0000>[✘] <#FFFFE6>Использование: <#FFFF00>/{label}'
+  noRank: '<#FF0000>[✘] Ошибка! <#FFFFE6>Эта телепортация доступна от привилегии <#FFFF00>{rank}'
+  minOnline: '<#FF0000>[✘] <#FFFFE6>Для этой телепортации на сервере должно быть минимум <#FFFF00>{online} игрока<#FFFFE6> онлайн.'
+  noPlayers: '<#FF0000>[✘] <#FFFFE6>В этом мире нет подходящих игроков для телепортации.'
+  noBase: '<#FF0000>[✘] Ошибка! <#FFFFE6>Не найдено чужих баз, к которым можно телепортироваться.'
+  reloaded: '<#00FF00>[✔] <#FFFFE6>Настройки перечитаны.'

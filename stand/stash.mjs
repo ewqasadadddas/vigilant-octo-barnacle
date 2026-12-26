@@ -1,0 +1,9 @@
+import { at, cmd, con, find, flat, join, log, show, sleep } from './lib.mjs'; import { Vec3 } from 'vec3'
+const a = await join('Digger1'); con('minecraft:gamemode survival Digger1'); con('execute in minecraft:spawn run minecraft:tp Digger1 26.5 87 32.5'); await sleep(1500)
+const click = async (x, z) => { await a.lookAt(new Vec3(x + 0.5, 87.5, z + 0.5), true); await a.activateBlock(a.blockAt(new Vec3(x, 87, z))).catch(e => log('click', e.message.slice(0, 80))) }
+const have = () => a.inventory.items().map(i => `${flat(i.customName) || i.name} x${i.count}`).join(' | ')
+await click(28, 30); await sleep(800)
+con('stash givesilver Digger1 300'); await sleep(500); log('have', have()); let w = await cmd(a, '/stash gui', 1200); log(w ? show(w) : 'none'); await a.clickWindow(11, 0, 0).catch(() => {}); await sleep(700); await a.clickWindow(15, 0, 0).catch(() => {}); await sleep(900); if (a.currentWindow) a.closeWindow(a.currentWindow); log('have', have())
+for (const [key, x, z] of [['trial_key', 28, 30], ['ominous_trial_key', 24, 30]]) { const i = a.inventory.items().find(i => i.name === key); if (!i) { log('no', key); continue } await a.equip(i, 'hand'); await click(x, z); await sleep(400); log('displays', Object.values(a.entities).filter(e => /display/.test(e.name ?? '')).map(e => e.name).join(',')); await sleep(6500); log('have', have()) }
+con('stash givekey Digger1 trial 2'); await sleep(500); await a.equip(a.inventory.items().find(i => i.name === 'trial_key'), 'hand'); await click(24, 30); await sleep(500); await click(32, 30); await sleep(300); await click(32, 30); await sleep(400); a.quit(); await sleep(1500)
+const b = await join('Digger1', { quiet: true }); await sleep(500); log('after rejoin', b.inventory.items().map(i => `${flat(i.customName) || i.name} x${i.count}`).join(' | ')); b.quit(); await sleep(400); process.exit()

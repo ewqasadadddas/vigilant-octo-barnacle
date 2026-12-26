@@ -1,0 +1,30 @@
+# Цены, уровни и список горячих товаров лежат в prices.yml
+hot: { count: 3, minutes: 120 }
+
+categories: { farmer: Фермера, eat: Еды, loot: Нежити, resources: Шахтёра, meat: Мяса, jewelry: Драгоценностей }
+
+sounds:
+  sell: ENTITY_VILLAGER_YES
+  error: ENTITY_VILLAGER_NO
+  click: UI_BUTTON_CLICK
+  level-up: ENTITY_PLAYER_LEVELUP
+
+messages:
+  sold: '<#FFFF00>[✔] <#FFFFE6>Продано <#FFFF00>{name}<#FFFFE6> — <#FFFF00>{items} шт.<#FFFFE6> за <#FFFF00>{price}$'
+  auto-sold: '<#FFFF00>[✔] <#FFFFE6>Авто-продажа: <#FFFF00>{name}<#FFFFE6> — <#FFFF00>{items} шт.<#FFFFE6> за <#FFFF00>{price}$'
+  no-items: '<#FF0000>[✘] Ошибка!<#FFFFE6> Недостаточно<#FFFF00> ресурсов<#FFFFE6> в инвентаре!'
+  no-economy: '<#FF0000>[✘] Ошибка!<#FFFFE6> Экономика недоступна, обратитесь к администрации.'
+  level-up: '<#FFFF00>[✔] <#FFFFE6>Уровень скупщика <#FFFF00>{category}<#FFFFE6> повышен до <#FFFF00>{level}<#FFFFE6>! Множитель: <#FFFF00>x{boost}'
+  auto-on: '<#FFFF00>[✔] Авто-скупка <#FFFF00>{name}<#FFFFE6> включена.'
+  auto-off: '<#FFFF00>[✔] Авто-скупка <#FFFF00>{name}<#FFFFE6> выключена.'
+  mode-clan: '<#FFFF00>[✔] <#FFFFE6>Режим прокачки:<#FFFF00> клановый<#FFFFE6>.'
+  mode-solo: '<#FFFF00>[✔] <#FFFFE6>Режим прокачки:<#FFFF00> одиночный<#FFFFE6>.'
+  no-clan: '<#FFFF00>[⚠] Внимание!<#FFFFE6> Режим остался<#FFFF00> одиночным<#FFFFE6> — у вас нет клана.'
+  hot-limit: '<#FF0000>[⚠] Внимание!<#FFFFE6> Вы достигли<#FFFF00> лимита продажи<#FFFFE6> этого товара.'
+  hot-update:
+    - '<#59F148>╔<#57EF4A>═<b><white><gradient:#FFC300:#FFEB00> Скупщик</gradient></b><gradient:#45DE59:#21BD78> ═════════════════╗</gradient>'
+    - '<#59F148>║<#FFFFE6>  Список «Горячих товаров» обновлен!'
+    - '<#59F148>║<#FFFFE6>  Заработай на товарах введя <#59F148>/buyer'
+    - '<#59F148>║                   <hover:show_text:"<#00FF00>Нажмите<#FFFFE6>, чтобы открыть скупщика"><click:run_command:/buyer><#00FF00>[Открыть]</click></hover>'
+    - '<gradient:#59F148:#43DC5B>╚══════════</gradient><gradient:#40DA5D:#3CD661>═══</gradient><gradient:#3AD463:#21BD78>═══════════╝</gradient>'
+  reloaded: '<#00FF00>[✔] <#FFFFE6>Настройки перечитаны.'

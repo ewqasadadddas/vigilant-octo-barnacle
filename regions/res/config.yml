@@ -1,0 +1,94 @@
+# Блок -> радиус региона. Регион — куб вокруг блока.
+blocks:
+  IRON_BLOCK: 3
+  GOLD_BLOCK: 5
+  DIAMOND_BLOCK: 7
+  EMERALD_BLOCK: 8
+  DIAMOND_ORE: 10
+  EMERALD_ORE: 15
+  CHAIN_COMMAND_BLOCK: 25
+
+# Сколько регионов может быть у игрока по группам LuckPerms
+limits: { default: 3, baron: 3, strazh: 3, hero: 4, aspid: 4, squid: 5, glava: 6, elite: 7, titan: 8, princ: 9, knyaz: 10, gercog: 15, media: 16, stajer: 16, curator: 16, admin: 30, tehadm: 30, vlad: 30 }
+members-limit: 15
+max-overlapping: 4
+invite-seconds: 60
+name-length: { min: 3, max: 16 }
+heights: { world_nether: 100, world: 200 }
+blocked-worlds: [spawn, arenas]
+# Команды, которые нельзя использовать в чужом регионе
+blocked-commands: [sethome, esethome, createhome, ecreatehome]
+
+hologram:
+  height: 2.3
+  range: 16
+  lines:
+    - '&#A14BFF✠ &#C98BFF{name} &7#{id}'
+    - '&fВладелец: &#FFFF00{owner}'
+    - '&fРадиус: &#00FF00{size}'
+
+messages:
+  regionLimit: '&5[✠] &fУ Вас уже максимальное количество регионов: &e%limit%'
+  regionCrosses: '&5[✠] &fВаш регион пересекается с чужим!'
+  regionOverlapLimit: '&#FF0000[✘] &fЗдесь уже пересекается &#FFFF00%limit% &fрегиона - больше нельзя'
+  regionCreatedSuccessfully: '&5[✠] &fРегион успешно создан! &6#&e%id%&f, радиус &a%size%'
+  regionDeletedSuccessfully: '&5[✠] &fРегион удален!'
+  regionDeletedSuccessfullyByBreakingBlock: '&5[✠] &fРегион сломан и удален!'
+  heightLimit: '&5[✠] &fВы не можете ставить регион выше %height% высоты'
+  membersLimit: '&5[✠] &fПревышен лимит участников: %limit%'
+  regionNotFound: '&5[✠] &fРегион с таким номером не найден! Введите &e/ps list'
+  lookAtRegion: '&5[✠]&f Встаньте в регион, смотрите на его блок или введите номер!'
+  isNotOwner: '&5[✠] &fДоступно только владельцу региона!'
+  helpMessage:
+    - '&5[✠] &fКоманды регионов:'
+    - '&d/ps add «Ник» [Номер] &f- Добавить игрока в регион'
+    - '&d/ps rem «Ник» [Номер] &f- Удалить игрока с региона'
+    - '&d/ps info [Номер] &f- Посмотреть информацию региона'
+    - '&d/ps list &f- Посмотреть список своих регионов'
+    - '&d/ps delete «Номер» &f- Дистанционно удалить регион'
+    - '&d/ps toggle &f- Переключатель установки регионов'
+    - '&d/ps rename [Номер] «Название» &f- Переименовать регион'
+    - '&d/ps show &f- Отображение границ региона'
+    - '&d/ps notify &f- Оповещения о рейдах'
+    - '&d/ps accept «Ник» &f- Принять приглашение в регион'
+    - '&d/ps deny «Ник» &f- Отклонить приглашение в регион'
+  infoRegion:
+    - '&5[✠]&f Информация о регионе:'
+    - '&5| &fНазвание:&6 %name%&f, номер&c #%id%'
+    - '&5| &fВладелец:&e %owner%'
+    - '&5| &fРадиус:&a %size%'
+    - '&5| &fУчастники:&e %members%'
+    - '&5| &fКоординаты:&c [%location%]'
+  regionList: '&d#%id%&f - &e%name%&f, радиус:&6 %size%&f,&c [%location%]'
+  regionsNotFound: '&5[✠] &fУ Вас еще нет регионов! Поставьте железный, золотой или алмазный блок.'
+  renameError: '&5[✠] &fНазвание должно быть от %min% до %max% букв и цифр'
+  enterRegionName: '&5[✠]&f Введите новое название региона!'
+  renameSuccessfully: '&5[✠]&f Установлено название:&e %new-name%'
+  memberNotFound: '&5[✠] &fЭтот игрок не участник региона!'
+  memberExists: '&5[✠] &fЭтот игрок уже участник региона!'
+  memberRemoved: '&5[✠] &fИгрок &d%player% &fуспешно удалён!'
+  memberAddedYourSelf: '&5[✠] &fВы владелец этого региона'
+  toggleEnabled: '&5[✠] &fСоздание региона: &aВключено'
+  toggleDisabled: '&5[✠] &fСоздание региона: &cВыключено'
+  notifyEnabled: '&5[✠] &fОповещения о рейдах: &aВключены'
+  notifyDisabled: '&5[✠] &fОповещения о рейдах: &cВыключены'
+  enterPlayerName: '&5[✠] &fВведите ник игрока'
+  playerNotFound: '&5[✠] &fИгрок не найден или не в сети'
+  inviteNotFound: '&5[✠] &fНет активного приглашения от этого игрока'
+  inviteExists: '&5[✠] &fПриглашение этому игроку уже отправлено'
+  inviteSent: '&5[✠]&f Приглашение отправлено игроку &e%player%&f. Ожидаем подтверждения.'
+  inviteReceived:
+    - '&5[✠] &fИгрок &d%player% &fприглашает вас в регион &d%name%'
+    - '&5[✠] <click:run_command:''/ps accept %player%''>&a[Принять]</click> <click:run_command:''/ps deny %player%''>&c[Отклонить]</click>'
+  inviteAccepted: '&5[✠] &fВы приняли приглашение игрока &d%player%'
+  inviteAcceptedOwner: '&5[✠] &fИгрок &d%player% &fпринял приглашение в регион'
+  inviteDenied: '&5[✠] &fВы отклонили приглашение игрока &d%player%'
+  inviteDeniedOwner: '&5[✠] &fИгрок &d%player% &fотклонил приглашение в регион'
+  showEnabled: '&5[✠]&f Подсветка границ регионов: &aВключено на 1 минуту.'
+  showDisabled: '&5[✠] &fПодсветка границ регионов: &cВыключено'
+  blockedCommand: '&5[✠] &fЭту команду &cнельзя &fиспользовать в чужом регионе!'
+  raidAlert: '&#FF0000[⚔] Рейд! &fВаш регион &d%name% &7#%id%&f взрывают! &c[%location%]'
+  raidDestroyed: '&#FF0000[⚔] Рейд! &fБлок региона &d%name% &7#%id%&f уничтожен, регион удалён! &c[%location%]'
+  enter: '&5[✠] &fВторжение в регион игрока &e%owner%'
+  leave: '&5[✠] &fВыход из региона игрока &e%owner%'
+  reloaded: '&5[✠] &fНастройки перечитаны.'

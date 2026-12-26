@@ -1,0 +1,11 @@
+name: LunarixRegions
+version: '1.0'
+main: one.lunarix.regions.LunarixRegions
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Приваты блоками с голограммами, как на FunTime
+depend: [LunarixCore, WorldGuard, DecentHolograms]
+softdepend: [LuckPerms, Multiverse-Core]
+commands:
+  ps: { description: Регионы, usage: /ps, aliases: [privates, privat, region] }

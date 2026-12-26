@@ -1,0 +1,30 @@
+# Где стоят кейсы: мир x y z
+blocks:
+  - spawn -24 87 31
+  - spawn -24 87 39
+block: 'minecraft:end_portal_frame[eye=false,facing=east]'
+
+# Сколько дней кейс ждёт открытия, если срок не указан в команде
+days: 30
+
+# Анимации, которые не показывать: swords, chests, tnt, cauldrons, vases, creepers, randmobs, skeletons, snowgolems, endermen, bees, illusioners, silverfish
+disabled-animations: []
+
+hologram:
+  height: 2.1
+  range: 30
+  lines:
+    - '&#FF9D28&l★ &#FFBF45&lК&#FFD255&lе&#FFE568&lй&#FFD255&lс&#FFBF45&lы &#FF9D28&l★'
+    - '&#FFB442Н&#FFBB49а&#FFC250ж&#FFC957м&#FFD05Eи&#FFD765т&#FFDE6Cе&#FFFDD5, чтобы открыть!'
+    - '&#FFFDD5У вас &#FFB442%lunarixcases_text%'
+
+messages:
+  busy: '<#FF0000>[✘] <#FFFFE6>Кейс уже открывается кем-то!'
+  no-space: '<#FF0000>[✘] <#FFFFE6>Ошибка! У Вас нет места в <#FFAA00>Инвентаре<#FFFFE6>!'
+  given: '<#00FF00>[✔] <#FFAA00>{case} <#E3CCFF>успешно пополнен! <#FFFFE6>Открыть: <#FF6600>/warp case'
+  taken: '<#00FF00>[✔] <#FFAA00>{case} <#E3CCFF>успешно списан!'
+  given-as-item: '<#00FF00>[✔] <#FFFFE6>Ключ от <#FFAA00>{case} <#FFFFE6>успешно выдан!'
+  changed: '<#00FF00>[✔] <#FFFF00>{player}<#FFFFE6>: <#FFAA00>{case} <#FFFFE6>{amount}'
+  no-player: '<#FF0000>[✘] <#FFFFE6>Такого игрока не было на сервере.'
+  no-case: '<#FF0000>[✘] <#FFFFE6>Нет такого кейса. Есть: <#FFFF00>{cases}'
+  reloaded: '<#00FF00>[✔] <#FFFFE6>Конфиги перезагружены за <#FFFF00>{time} мс<#FFFFE6>!'

@@ -1,0 +1,15 @@
+// Clans: life of a clan from creation to disbanding, seen with the resource pack (Boss1) and without it (Mate1)
+import { cmd, con, find, join, log, show, sleep } from './lib.mjs'
+const a = await join('Boss1'), b = await join('Mate1', { pack: false })
+con('eco give Boss1 5000000'); con('eco give Mate1 100000'); con('points give Boss1 5000'); con('gamemode survival Boss1'); con('gamemode survival Mate1'); await sleep(800)
+const click = async (bot, rx, button = 0, wait = 1200) => { const w = bot.currentWindow, i = find(w, rx); if (i < 0) { log(bot.username, 'no item', rx); return bot.currentWindow } log(bot.username, 'click', i, rx); bot.clickWindow(i, button, 0).catch(() => {}); await sleep(wait); return bot.currentWindow }
+const look = bot => log(bot.username, 'sees', bot.currentWindow ? show(bot.currentWindow) : 'nothing')
+await cmd(a, '/clan'); await cmd(a, '/clan create ab'); await cmd(a, '/clan create toolong'); await cmd(a, '/clan create Lunar'); await cmd(b, '/clan menu')
+await cmd(a, '/clan invite Mate1'); await cmd(b, '/clan inviteaccept 1'); await cmd(b, '/clan inviteaccept 1')
+await cmd(a, '/clan info'); await cmd(a, '/clan invest 200000'); await cmd(a, '/clan invest 100000'); await cmd(b, '/clan withdraw 10'); await cmd(a, '/clan withdraw 1000'); await cmd(b, '/clan money')
+await cmd(a, '/clan menu'); look(a); await cmd(b, '/clan menu'); look(b)
+await click(a, /Участники/); look(a); await click(a, /Mate1/); look(a); await click(a, /Разрешения/); look(a); a.clickWindow(34, 0, 0).catch(() => {}); await sleep(1200); look(a); await click(a, /Следующие/); look(a)
+await cmd(a, '/clan levels'); look(a); await click(b, /Топ/); look(b)
+await cmd(a, '/clan errands'); look(a); await cmd(b, '/clan challenges'); look(b)
+await cmd(a, '/clan sethome base'); await cmd(a, '/clan sethome two'); await cmd(b, '/clan home base'); await cmd(a, '/cc привет <red>всем'); await cmd(b, '/clan locate'); await cmd(a, '/clan history')
+a.closeWindow?.(a.currentWindow ?? a.inventory); b.closeWindow?.(b.currentWindow ?? b.inventory); await sleep(300); a.quit(); b.quit(); await sleep(500); process.exit()

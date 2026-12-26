@@ -1,0 +1,13 @@
+name: LunarixTeleport
+version: '1.0'
+main: one.lunarix.teleport.LunarixTeleport
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Задержка телепорта с боссбаром и случайный телепорт, как на FunTime
+depend: [LunarixCore]
+softdepend: [Essentials, Vault, WorldGuard, LuckPerms, Multiverse-Core]
+commands:
+  rtp: { description: Случайная телепортация, usage: '/rtp [тип]', aliases: [randomtp, wild] }
+  rtpnoaccept: { description: РТП без подтверждения (для меню), usage: '/rtpnoaccept <тип> <игрок>', permission: lunarix.admin }
+  delay-stop: { description: Отменить телепорт, usage: /delay-stop }

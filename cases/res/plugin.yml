@@ -1,0 +1,20 @@
+name: LunarixCases
+version: '1.0'
+main: one.lunarix.cases.LunarixCases
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Кейсы с ключами и 13 анимациями, как на FunTime
+depend: [LunarixCore, DecentHolograms]
+softdepend: [PlaceholderAPI, BMenu, Multiverse-Core, LuckPerms, PlayerPoints, Essentials]
+commands:
+  lunarixcases:
+    description: Кейсы игроков
+    aliases: [lcases, acase]
+    permission: lunarix.admin
+    usage: |
+      /lunarixcases give <игрок> <кейс> [кол-во] [дней]
+      /lunarixcases givekey <игрок> <кейс> [кол-во] - ключ предметом
+      /lunarixcases take <игрок> <кейс> [кол-во]
+      /lunarixcases play <кейс> [анимация] - показать на свободном месте
+      /lunarixcases reload

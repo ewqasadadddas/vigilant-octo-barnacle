@@ -1,0 +1,51 @@
+# Команды консоли, которые выполняются один раз. Сколько уже выполнено, записано в setup.yml; новые дописывать в конец.
+setup:
+  - lp sync
+  - lp group default permission set essentials.spawnerconvert.* true
+  - npc action clear palach
+  - npc action add consolecommand palach ANY_CLICK 1 0 bmenu open main:palach {player}
+  - npc action clear stash
+  - npc action add consolecommand stash ANY_CLICK 1 0 bmenu open stash:znahar {player}
+  - npc action clear warps
+  - npc action add consolecommand warps ANY_CLICK 1 0 bmenu open warps {player}
+  - npc action clear arena_enter
+  - npc action add consolecommand arena_enter ANY_CLICK 1 0 bmenu open else:pvp {player}
+  - npc action clear portal
+  - npc action add consolecommand portal ANY_CLICK 1 0 bmenu open rtp {player}
+  - npc action clear shop_donate
+  - npc action add consolecommand shop_donate ANY_CLICK 1 0 bmenu open donshop:main {player}
+  - npc action clear shop_armor
+  - npc action add consolecommand shop_armor ANY_CLICK 1 0 bmenu open shop:main {player}
+  - npc action clear shop_mine
+  - npc action add consolecommand shop_mine ANY_CLICK 1 0 bmenu open donshop:default {player}
+  - npc action clear shop_tools
+  - npc action add consolecommand shop_tools ANY_CLICK 1 0 bmenu open shop:main {player}
+  - npc action clear shop_weapons
+  - npc action add consolecommand shop_weapons ANY_CLICK 1 0 bmenu open shop:main {player}
+  - npc action clear shop_spheres
+  - npc action add consolecommand shop_spheres ANY_CLICK 1 0 bmenu open shop:main {player}
+  - npc action clear shop_talismans
+  - npc action add consolecommand shop_talismans ANY_CLICK 1 0 bmenu open shop:main {player}
+  - npc action clear buyer_farmer
+  - npc action add consolecommand buyer_farmer ANY_CLICK 1 0 bmenu open buyer:farmer {player}
+  - npc action clear buyer_food
+  - npc action add consolecommand buyer_food ANY_CLICK 1 0 bmenu open buyer:food {player}
+  - npc action clear buyer_resources
+  - npc action add consolecommand buyer_resources ANY_CLICK 1 0 bmenu open buyer:miner {player}
+  - npc action clear buyer_endy
+  - npc action add consolecommand buyer_endy ANY_CLICK 1 0 bmenu open buyer:undead {player}
+  - mv import event normal
+
+# Снежинки падают с враждебных мобов. chance: 0.25 = 25%
+snowflakes:
+  chance: 0.25
+  min: 1
+  max: 3
+
+messages:
+  snow-found: '<#FF00AA>❄ <#FFFFE6>+{amount} Снежинок <#8C8C8C>(всего {total})'
+  snow-changed: '<#00FF00>[✔] <#FFFFE6>У игрока <#FFFF00>{player}<#FFFFE6> теперь снежинок: <#FF00AA>{total}'
+  menus-plain: '<#00FF00>[✔] <#FFFFE6>Включены <#FFFF00>обычные<#FFFFE6> меню. Вернуть: <#FF6600>/rp'
+  menus-pack: '<#00FF00>[✔] <#FFFFE6>Включены меню <#FFFF00>с ресурспаком<#FFFFE6>.'
+  menus-no-pack: '<#FF0000>[✘] <#FFFFE6>Ресурспак не загружен, поэтому меню остаются обычными. Перезайдите и примите ресурспак.'
+  reloaded: '<#00FF00>[✔] <#FFFFE6>Настройки перечитаны.'

@@ -1,0 +1,13 @@
+name: LunarixClans
+version: '1.0'
+main: one.lunarix.clans.LunarixClans
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Кланы с казной, хранилищем, поручениями и уровнями, как на FunTime
+depend: [LunarixCore, Vault]
+softdepend: [PlaceholderAPI, PlayerPoints, WorldGuard, Essentials, LunarixTeleport]
+commands:
+  clan: { description: Клан, usage: /clan, aliases: [clans, c] }
+  cc: { description: Написать клану, usage: /cc <текст> }
+  clan-admin: { description: 'Чужой клан: любая команда /clan без проверки прав', usage: '/clan-admin reload | <клан> exp <опыт> | <клан> <команда /clan>', permission: lunarix.admin }

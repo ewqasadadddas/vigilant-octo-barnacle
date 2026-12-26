@@ -1,0 +1,47 @@
+# Чем открываются тайники и сколько серебра стоит ключ у Знахаря
+keys:
+  trial: { material: trial_key, price: 55, name: '&#FFD04AКлюч испытаний' }
+  ominous: { material: ominous_trial_key, price: 195, name: '&#FFD04AЗловещий ключ' }
+
+# at: мир x y z блока. Содержимое лежит в loot.yml, менять его проще командой /stash edit <тайник>
+stashes:
+  sfers: { name: со Сферами, at: spawn 24 87 30, key: ominous }
+  instr: { name: с Инструментами, at: spawn 24 87 38, key: trial }
+  bronya: { name: с Бронёй, at: spawn 28 87 30, key: trial }
+  res: { name: с Ресурсами, at: spawn 32 87 30, key: trial }
+  sword: { name: с Оружием, at: spawn 24 87 34, key: trial }
+
+hologram:
+  height: 2.9
+  range: 24
+  lines:
+    - '&#5D48B8🔒 &#7A64D1Т&#8871DDа&#977FEAйн&#8871DDи&#7A64D1к &#5D48B8🔒'
+    - '&#FFFFE6{name}'
+    - '{key}'
+
+silver:
+  material: iron_nugget
+  glow: true
+  name: '&#00A2FF[&#02A4FA★&#05A7F4] &#0AACE9С&#0CAEE4е&#0EB0DEр&#11B3D9е&#13B5D3б&#16B8CEр&#18BAC8о'
+  lore:
+    - '§9Это валюта для покупки'
+    - '§9отмычек к тайникам'
+    - '§9у Знахаря (/warp stash)'
+
+amount: ' <#FFFF00>x{amount}'
+
+sounds:
+  success: UI_BUTTON_CLICK 1.0 1.0
+  error: ENTITY_VILLAGER_NO 1.0 1.0
+
+messages:
+  otherOpening: '<#7E66E0>[⌛] <#FFFFE6>Кто-то уже открывает этот тайник...'
+  openingStash: '<#7E66E0>[🔑] <#FFFFE6>Открываем <#9A83EE>тайник...'
+  lockpickMismatch: '<#7E66E0>[🔑] <#FFFFE6>Для этого тайника нужен <#9A83EE>другой ключ<#FFFFE6>.'
+  clickToUnlock: '<#7E66E0>[🔑] <#FFFFE6>Нажмите на тайник <#9A83EE>подходящим ключом<#FFFFE6>.'
+  thanksForSilver: '<#00FF00>[✔] <#FFFFE6>Успешная покупка!'
+  notEnoughSilver: '<#FF0000>[✘] Ошибка!<#FFFFE6> Недостаточно средств:<#FFFF00> Серебро<#FFFFE6>!'
+  stash_empty: '<#FF0000>[✘] <#FFFFE6>Тайник пока пуст.'
+  prize: '<#7E66E0>[🔑] <#FFFFE6>Из тайника выпало: '
+  saved: '<#00FF00>[✔] <#FFFFE6>Содержимое тайника <#FFFF00>{stash}<#FFFFE6> сохранено.'
+  reloaded: '<#00FF00>[✔] <#FFFFE6>Настройки перечитаны.'

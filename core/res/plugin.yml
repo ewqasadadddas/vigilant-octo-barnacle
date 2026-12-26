@@ -1,0 +1,14 @@
+name: LunarixCore
+version: '1.0'
+main: one.lunarix.core.LunarixCore
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Общая часть плагинов LunarixWorld
+softdepend: [PlaceholderAPI, LuckPerms]
+commands:
+  lunarix: { description: 'Перечитать настройки LunarixCore, выдать особый предмет', usage: '/lunarix reload | give <предмет> <игрок> [количество]', permission: lunarix.admin }
+  rp: { description: Переключить меню между обычными и с ресурспаком, usage: /rp }
+  snowflakes: { description: Снежинки игрока, usage: '/snowflakes give|take <игрок> <количество>', permission: lunarix.admin }
+permissions:
+  lunarix.admin: { default: op }

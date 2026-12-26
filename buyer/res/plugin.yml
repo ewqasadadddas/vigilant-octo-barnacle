@@ -1,0 +1,11 @@
+name: LunarixBuyer
+version: '1.0'
+main: one.lunarix.buyer.LunarixBuyer
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Скупщик с уровнями, авто-скупкой и горячими товарами, как на FunTime
+depend: [LunarixCore, Vault]
+softdepend: [PlaceholderAPI, BMenu, Essentials, LunarixClans]
+commands:
+  buyer: { description: Скупщик, usage: /buyer, aliases: [seller, skup, bye] }

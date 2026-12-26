@@ -1,0 +1,14 @@
+name: LunarixEvents
+version: '1.0'
+main: one.lunarix.events.LunarixEvents
+api-version: '1.21'
+author: LunarixWorld
+website: https://lunarix.one
+description: Ивенты по расписанию и призывные мини-ивенты, как на FunTime
+depend: [LunarixCore]
+softdepend: [PlaceholderAPI, BMenu, WorldGuard, Vault, LunarixStash, Multiverse-Core]
+commands:
+  event: { description: Ивенты, usage: '/event delay | gps | vote', aliases: [events] }
+  gps: { description: Стрелка к точке, usage: '/gps <x> <y> <z> | off' }
+  darena: { description: Арена смерти, usage: '/darena [arena | spectate]' }
+  leave: { description: Уйти с арены смерти, usage: /leave }
